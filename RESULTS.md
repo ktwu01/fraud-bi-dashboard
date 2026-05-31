@@ -34,13 +34,13 @@ averaging row-level rates. Definitions live in `src/kpis.py` and are mirrored in
 | Total fraud cases | 615,687 |
 | Fraud caught | 458,386 |
 | False positives | 173,766 |
-| Gross loss | $20,008,395 |
-| Recovered | $14,513,748 |
-| Net loss | $5,494,647 |
+| Gross loss | $40,222,937 |
+| Recovered | $16,358,546 |
+| Net loss | $23,864,391 |
 | Fraud per 10k transactions | 17.86 |
 | Catch rate | 74.45% |
 | False-positive rate | 27.49% |
-| Recovery rate | 72.54% |
+| Recovery rate | 40.67% |
 | Mean time to detect | 12.66 hours |
 | Chargebacks per 10k transactions | 2.10 |
 
@@ -48,41 +48,32 @@ averaging row-level rates. Definitions live in `src/kpis.py` and are mirrored in
 
 | Market | Fraud cases | Net loss USD | Catch rate | False-positive rate |
 | --- | --- | --- | --- | --- |
-| United States | 115,853 | $1,219,523 | 74.56% | 27.29% |
-| Indonesia | 90,804 | $820,317 | 74.46% | 23.31% |
-| Brazil | 73,598 | $655,623 | 74.42% | 24.36% |
-| United Kingdom | 67,648 | $550,234 | 74.32% | 32.96% |
-| India | 87,420 | $544,717 | 74.32% | 26.03% |
-| Japan | 58,282 | $533,245 | 74.39% | 40.01% |
-| Germany | 49,775 | $490,673 | 74.78% | 34.76% |
-| Mexico | 72,307 | $450,208 | 74.58% | 24.75% |
+| United States | 136,266 | $5,278,165 | 74.56% | 27.29% |
+| India | 130,659 | $5,074,132 | 74.32% | 26.03% |
+| Indonesia | 109,674 | $4,221,103 | 74.46% | 23.31% |
+| Brazil | 81,779 | $3,166,570 | 74.42% | 24.36% |
+| Mexico | 48,677 | $1,879,700 | 74.46% | 24.75% |
+| United Kingdom | 40,462 | $1,577,282 | 74.32% | 32.96% |
+| Germany | 35,452 | $1,384,792 | 74.78% | 34.76% |
+| Japan | 32,718 | $1,282,648 | 74.39% | 40.01% |
 
 ## Net loss by fraud type (ranked)
 
-| Fraud type | Fraud cases | Net loss USD | Catch rate | MTTD (h) |
-| --- | --- | --- | --- | --- |
-| Account Takeover | 123,844 | $1,233,521 | 74.43% | 10.1 |
-| Payment Fraud | 93,474 | $919,779 | 78.51% | 6.4 |
-| Promo Abuse | 156,646 | $830,043 | 72.59% | 14.8 |
-| Fake Engagement | 153,157 | $763,776 | 82.34% | 16.7 |
-| Money Laundering | 61,329 | $635,896 | 59.21% | 32.4 |
-| Chargeback Fraud | 102,339 | $575,711 | 79.01% | 14.5 |
+| Fraud type | Fraud cases | Net loss USD | Catch rate | Recovery rate | MTTD (h) |
+| --- | --- | --- | --- | --- | --- |
+| Fake Engagement | 153,157 | $7,417,295 | 82.34% | 45.71% | 13.6 |
+| Promo Abuse | 156,646 | $5,147,653 | 70.31% | 37.13% | 11.1 |
+| Account Takeover | 123,844 | $4,572,345 | 74.43% | 39.95% | 7.7 |
+| Payment Fraud | 93,474 | $3,011,487 | 78.51% | 42.83% | 6.4 |
+| Chargeback Fraud | 64,622 | $2,232,493 | 65.60% | 33.85% | 25.6 |
+| Money Laundering | 23,944 | $1,483,118 | 59.21% | 29.96% | 32.4 |
 
 ## Stakeholder read
 
-- Account Takeover and Payment Fraud drive the largest net loss and together
-  account for roughly 39 percent of total exposure.
-- Money Laundering is the weakest detection area: lowest catch rate (59.2%),
-  highest false-positive rate (69.9%), and by far the longest mean time to
-  detect (32.4 hours). It is the clearest target for investment in detection
-  coverage.
-- The blended false-positive rate sits near 27 percent, with Japan (40.0%),
-  Germany (34.8%), and the United Kingdom (33.0%) running notably higher. That
-  points to review-threshold tuning in those markets to cut analyst load
-  without losing catch rate.
-- The synthetic series includes two injected spikes (a July promo-abuse spike
-  and an October account-takeover spike) so the monthly trend panels show
-  actionable structure.
+- Fake Engagement carries the largest net loss ($7,417,295), followed by the next ranked fraud types in the table above.
+- Money Laundering is the weakest detection area: lowest catch rate (59.21%). Money Laundering has the longest mean time to detect (32.4 hours). These are the clearest targets for investment in detection coverage.
+- The blended false-positive rate is 27.49%, with Japan (40.01%), Germany (34.76%), United Kingdom (32.96%) running notably higher. That points to review-threshold tuning in those markets to cut analyst load without losing catch rate.
+- The synthetic series includes two injected spikes (a July promo-abuse spike and an October account-takeover spike) so the monthly trend panels show actionable structure.
 
 ## Artifacts produced
 

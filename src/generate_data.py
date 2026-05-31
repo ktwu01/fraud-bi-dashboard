@@ -216,13 +216,21 @@ def build_records() -> pd.DataFrame:
                     uncaught_fraud = max(0, fraud_cases - fraud_caught)
                     ticket_noise = clamp(rng.normal(1.0, 0.18), 0.45, 1.80)
                     avg_ticket = CHANNEL_TICKET_USD[channel] * ticket_noise
-                    caught_value = fraud_caught * avg_ticket
-                    loss_amount = uncaught_fraud * avg_ticket * clamp(rng.normal(1.0, 0.08), 0.75, 1.30)
+
+                    # Gross loss is the dollar value exposed by all fraud cases
+                    # (caught and uncaught) at the channel average ticket.
+                    loss_amount = fraud_cases * avg_ticket * clamp(rng.normal(1.0, 0.08), 0.75, 1.30)
                     loss_amount = max(0.0, loss_amount)
 
+                    # Recovery is a fraction of gross loss: caught fraud recovers
+                    # at recovery_rate, uncaught fraud recovers a small residual.
+                    # Recovered is bounded by gross loss so net loss stays
+                    # non-negative and recovery_rate stays at or below 1.
                     recovery_rate = clamp(0.28 + 0.32 * detection_rate + rng.normal(0.0, 0.05), 0.05, 0.85)
-                    recovered_amount = min(caught_value * recovery_rate, caught_value)
-                    recovered_amount = max(0.0, recovered_amount)
+                    caught_share = safe_share(fraud_caught, fraud_cases)
+                    effective_recovery = recovery_rate * caught_share + 0.05 * (1.0 - caught_share)
+                    effective_recovery = clamp(effective_recovery, 0.0, 0.97)
+                    recovered_amount = max(0.0, min(loss_amount * effective_recovery, loss_amount))
 
                     legitimate_transactions = max(0, total_transactions - fraud_cases)
                     fp_rate = clamp(0.00035 + (1.0 - detection_rate) * 0.00055 + rng.normal(0.0, 0.00008), 0.00002, 0.0025)
