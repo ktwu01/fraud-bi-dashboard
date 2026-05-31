@@ -39,4 +39,12 @@ fraud-bi-dashboard/
     └── .gitkeep
 ```
 
-The `src/` scripts are the planned pipeline entry points. They will generate synthetic source data, calculate fraud KPIs, and publish BI artifacts into `outputs/`.
+The `src/` scripts are the pipeline entry points, run in order by `run.sh`. They generate the seeded synthetic source data, calculate fraud KPIs, and publish the BI artifacts into `outputs/`:
+
+- `generate_data.py` writes `data/fraud_events.csv` (87,600 synthetic event rows).
+- `kpis.py` builds the volume-weighted KPI tables under `data/kpi_*.csv`.
+- `build_excel.py` writes `outputs/fraud_bi_dashboard.xlsx` (4 sheets, native line/column/bar/pie charts, conditional formatting).
+- `build_tableau_extract.py` writes `outputs/tableau_extract.csv` and, when `tableauhyperapi` is installed, `outputs/tableau_extract.hyper`.
+- `build_dashboard.py` writes the stakeholder summary `outputs/fraud_dashboard.png`.
+
+See `RESULTS.md` for the headline KPIs and `TABLEAU.md` for the Tableau workbook design. All KPIs are computed from synthetic data and are not benchmark results.
