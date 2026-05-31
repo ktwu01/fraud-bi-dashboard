@@ -163,6 +163,13 @@ def clamp(value: float, minimum: float, maximum: float) -> float:
     return min(max(value, minimum), maximum)
 
 
+def safe_share(part: float, whole: float) -> float:
+    """Return part / whole, or 0.0 when whole is 0, clamped to [0, 1]."""
+    if whole <= 0:
+        return 0.0
+    return clamp(part / whole, 0.0, 1.0)
+
+
 def build_records() -> pd.DataFrame:
     rng = np.random.default_rng(SEED)
     dates = pd.date_range(end=END_DATE, periods=DAYS, freq="D")

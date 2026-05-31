@@ -128,10 +128,19 @@ def aggregate_summary(data: pd.DataFrame) -> pd.DataFrame:
     return summary
 
 
-def build_summary_table(summary: pd.DataFrame) -> pd.DataFrame:
-    """Return a long-form key/value table of whole-period totals and rates."""
+def build_summary_table(summary: pd.DataFrame, days_covered: int) -> pd.DataFrame:
+    """Return a long-form key/value table of whole-period totals and rates.
+
+    Adds a few stakeholder-friendly aliases (days_covered, gross_loss_usd) on
+    top of the canonical KPI keys so the Excel and dashboard builders can read
+    one consistent summary table.
+    """
     row = summary.iloc[0]
     records = [{"metric": key, "value": row[key]} for key in SUMMARY_KEYS]
+    # gross_loss_usd is an explicit alias of loss_amount_usd (the dollars
+    # exposed by all fraud before recovery) for clearer stakeholder labeling.
+    records.append({"metric": "gross_loss_usd", "value": row["loss_amount_usd"]})
+    records.append({"metric": "days_covered", "value": days_covered})
     return pd.DataFrame(records)
 
 
@@ -159,7 +168,7 @@ def write_outputs(data: pd.DataFrame) -> dict[str, pd.DataFrame]:
         "kpi_by_market": by_market,
         "kpi_by_fraud_type": by_fraud_type,
         "kpi_by_market_month": by_market_month,
-        "kpi_summary": build_summary_table(summary),
+        "kpi_summary": build_summary_table(summary, data["date"].nunique()),
     }
 
     for name, frame in outputs.items():

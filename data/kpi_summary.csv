@@ -17,3 +17,5 @@ mttd_hours,12.657
 chargebacks,72343
 chargeback_per_10k,2.0989
 chargeback_rate,0.0002
+gross_loss_usd,9931783.36
+days_covered,365

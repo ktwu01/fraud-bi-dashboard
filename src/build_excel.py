@@ -121,7 +121,7 @@ def main() -> None:
     cards = [
         ("Gross Loss", f"${float(sm['gross_loss_usd']):,.0f}"),
         ("Net Loss", f"${float(sm['net_loss_usd']):,.0f}"),
-        ("Fraud Cases", f"{int(sm['total_fraud_cases']):,}"),
+        ("Fraud Cases", f"{int(sm['fraud_cases']):,}"),
         ("Catch Rate", f"{float(sm['catch_rate']):.1%}"),
         ("False-Positive Rate", f"{float(sm['false_positive_rate']):.1%}"),
         ("MTTD (hours)", f"{float(sm['mttd_hours']):.1f}"),
