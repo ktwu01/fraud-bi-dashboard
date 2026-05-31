@@ -30,64 +30,68 @@ averaging row-level rates. Definitions live in `src/kpis.py` and are mirrored in
 
 | Metric | Value |
 | --- | --- |
-| Total transactions | 4,783,616,636 |
+| Total transactions | 344,669,986 |
 | Total fraud cases | 615,687 |
-| Fraud caught | 467,711 |
-| False positives | 169,390 |
-| Gross loss | $67,082,314 |
-| Recovered | $50,048,077 |
-| Net loss | $17,034,237 |
-| Fraud per 10k transactions | 1.29 |
-| Catch rate | 75.97% |
-| False-positive rate | 26.59% |
-| Recovery rate | 74.61% |
-| Mean time to detect | 16.34 hours |
-| Chargebacks per 10k transactions | 6.59 |
+| Fraud caught | 458,386 |
+| False positives | 173,766 |
+| Gross loss | $20,008,395 |
+| Recovered | $14,513,748 |
+| Net loss | $5,494,647 |
+| Fraud per 10k transactions | 17.86 |
+| Catch rate | 74.45% |
+| False-positive rate | 27.49% |
+| Recovery rate | 72.54% |
+| Mean time to detect | 12.66 hours |
+| Chargebacks per 10k transactions | 2.10 |
 
 ## Net loss by market (ranked)
 
 | Market | Fraud cases | Net loss USD | Catch rate | False-positive rate |
 | --- | --- | --- | --- | --- |
-| United States | 154,189 | $4,260,262 | 75.92% | 26.58% |
-| Indonesia | 90,804 | $2,519,718 | 75.88% | 26.58% |
-| Brazil | 73,598 | $2,042,147 | 75.93% | 26.41% |
-| United Kingdom | 67,648 | $1,869,715 | 76.01% | 26.60% |
-| Japan | 49,544 | $1,379,107 | 76.14% | 26.58% |
-| Germany | 49,775 | $1,364,301 | 76.14% | 26.58% |
-| India | 57,842 | $1,326,078 | 76.00% | 26.58% |
-| Mexico | 72,287 | $1,272,908 | 75.92% | 26.43% |
+| United States | 115,853 | $1,219,523 | 74.56% | 27.29% |
+| Indonesia | 90,804 | $820,317 | 74.46% | 23.31% |
+| Brazil | 73,598 | $655,623 | 74.42% | 24.36% |
+| United Kingdom | 67,648 | $550,234 | 74.32% | 32.96% |
+| India | 87,420 | $544,717 | 74.32% | 26.03% |
+| Japan | 58,282 | $533,245 | 74.39% | 40.01% |
+| Germany | 49,775 | $490,673 | 74.78% | 34.76% |
+| Mexico | 72,307 | $450,208 | 74.58% | 24.75% |
 
 ## Net loss by fraud type (ranked)
 
 | Fraud type | Fraud cases | Net loss USD | Catch rate | MTTD (h) |
 | --- | --- | --- | --- | --- |
-| Payment Fraud | 136,306 | $4,990,033 | 79.97% | 11.5 |
-| Account Takeover | 123,250 | $4,144,795 | 75.99% | 10.3 |
-| Money Laundering | 61,329 | $2,939,465 | 64.94% | 36.0 |
-| Chargeback Fraud | 102,339 | $2,615,635 | 79.01% | 8.0 |
-| Promo Abuse | 121,582 | $1,495,189 | 81.97% | 19.2 |
-| Fake Engagement | 70,881 | $849,120 | 80.01% | 22.7 |
+| Account Takeover | 123,844 | $1,233,521 | 74.43% | 10.1 |
+| Payment Fraud | 93,474 | $919,779 | 78.51% | 6.4 |
+| Promo Abuse | 156,646 | $830,043 | 72.59% | 14.8 |
+| Fake Engagement | 153,157 | $763,776 | 82.34% | 16.7 |
+| Money Laundering | 61,329 | $635,896 | 59.21% | 32.4 |
+| Chargeback Fraud | 102,339 | $575,711 | 79.01% | 14.5 |
 
 ## Stakeholder read
 
-- Payment Fraud and Account Takeover drive the largest net loss and together
-  account for over half of total exposure.
-- Money Laundering is the weakest detection area: lowest catch rate (64.9%) and
-  by far the longest mean time to detect (36 hours). It is the clearest target
-  for investment in detection coverage.
-- The false-positive rate sits near 27% across every market and fraud type,
-  which points to review-threshold tuning to cut analyst load without losing
-  catch rate.
-- The synthetic series includes two injected spikes (a promo-abuse spike and an
-  account-takeover spike) so the monthly trend panels show actionable structure.
+- Account Takeover and Payment Fraud drive the largest net loss and together
+  account for roughly 39 percent of total exposure.
+- Money Laundering is the weakest detection area: lowest catch rate (59.2%),
+  highest false-positive rate (69.9%), and by far the longest mean time to
+  detect (32.4 hours). It is the clearest target for investment in detection
+  coverage.
+- The blended false-positive rate sits near 27 percent, with Japan (40.0%),
+  Germany (34.8%), and the United Kingdom (33.0%) running notably higher. That
+  points to review-threshold tuning in those markets to cut analyst load
+  without losing catch rate.
+- The synthetic series includes two injected spikes (a July promo-abuse spike
+  and an October account-takeover spike) so the monthly trend panels show
+  actionable structure.
 
 ## Artifacts produced
 
 | Artifact | Path | Notes |
 | --- | --- | --- |
-| Excel BI workbook | `outputs/fraud_bi_dashboard.xlsx` | 4 sheets, native line/column/bar/pie charts, conditional formatting (color scales and data bars) |
+| Excel BI workbook | `outputs/fraud_bi_dashboard.xlsx` | 4 sheets (Exec Summary, KPI Trend, By Market, By Fraud Type); native line, column, bar, and pie charts; conditional formatting (3-color scales and data bars) |
 | Stakeholder dashboard | `outputs/fraud_dashboard.png` | 6-panel matplotlib/seaborn figure |
-| Tableau extract | `outputs/tableau_extract.csv` | 87,600 rows, 25 columns, denormalized; see `TABLEAU.md` |
+| Tableau extract (CSV) | `outputs/tableau_extract.csv` | 87,600 rows, 25 columns, denormalized; see `TABLEAU.md` |
+| Tableau extract (Hyper) | `outputs/tableau_extract.hyper` | native extract, written when `tableauhyperapi` is installed |
 | KPI tables | `data/kpi_*.csv` | daily, by market, by fraud type, by market-month, summary |
 | Event table | `data/fraud_events.csv` | seeded synthetic source data |
 
