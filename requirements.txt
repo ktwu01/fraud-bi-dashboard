@@ -1,0 +1,8 @@
+pandas
+numpy
+matplotlib
+seaborn
+openpyxl
+xlsxwriter
+
+# Optional: tableauhyperapi can be used for Tableau Hyper extracts, but it is not required.
