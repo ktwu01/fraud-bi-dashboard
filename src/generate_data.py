@@ -18,32 +18,10 @@ SEED = 42
 END_DATE = "2025-12-31"
 DAYS = 365
 
-MARKETS = [
-    "United States",
-    "Indonesia",
-    "Brazil",
-    "United Kingdom",
-    "Germany",
-    "Japan",
-    "Mexico",
-    "India",
-]
-
-CHANNELS = [
-    "In-App Purchase",
-    "Ads",
-    "Creator Payout",
-    "Gift/Coin",
-    "Marketplace",
-]
-
+MARKETS = ["United States", "Indonesia", "Brazil", "United Kingdom", "Germany", "Japan", "Mexico", "India"]
+CHANNELS = ["In-App Purchase", "Ads", "Creator Payout", "Gift/Coin", "Marketplace"]
 FRAUD_TYPES = [
-    "Account Takeover",
-    "Payment Fraud",
-    "Promo Abuse",
-    "Chargeback Fraud",
-    "Fake Engagement",
-    "Money Laundering",
+    "Account Takeover", "Payment Fraud", "Promo Abuse", "Chargeback Fraud", "Fake Engagement", "Money Laundering"
 ]
 
 MARKET_DAILY_VOLUME = {
@@ -85,72 +63,40 @@ CHANNEL_TICKET_USD = {
 }
 
 FRAUD_BASE_RATE = {
-    "Account Takeover": 0.0019,
-    "Payment Fraud": 0.0014,
-    "Promo Abuse": 0.0024,
-    "Chargeback Fraud": 0.0011,
-    "Fake Engagement": 0.0028,
-    "Money Laundering": 0.00045,
+    "Account Takeover": 0.0019, "Payment Fraud": 0.0014, "Promo Abuse": 0.0024,
+    "Chargeback Fraud": 0.0011, "Fake Engagement": 0.0028, "Money Laundering": 0.00045,
 }
 
 DETECTION_EFFECTIVENESS = {
-    "Account Takeover": 0.68,
-    "Payment Fraud": 0.72,
-    "Promo Abuse": 0.64,
-    "Chargeback Fraud": 0.59,
-    "Fake Engagement": 0.76,
-    "Money Laundering": 0.53,
+    "Account Takeover": 0.68, "Payment Fraud": 0.72, "Promo Abuse": 0.64,
+    "Chargeback Fraud": 0.59, "Fake Engagement": 0.76, "Money Laundering": 0.53,
 }
 
 LATENCY_HOURS = {
-    "Account Takeover": 9.0,
-    "Payment Fraud": 7.5,
-    "Promo Abuse": 13.0,
-    "Chargeback Fraud": 30.0,
-    "Fake Engagement": 16.0,
-    "Money Laundering": 38.0,
+    "Account Takeover": 9.0, "Payment Fraud": 7.5, "Promo Abuse": 13.0,
+    "Chargeback Fraud": 30.0, "Fake Engagement": 16.0, "Money Laundering": 38.0,
 }
 
 CHANNEL_FRAUD_MULTIPLIER = {
     "In-App Purchase": {
-        "Account Takeover": 1.25,
-        "Payment Fraud": 1.40,
-        "Promo Abuse": 1.20,
-        "Chargeback Fraud": 1.25,
-        "Fake Engagement": 0.65,
-        "Money Laundering": 0.55,
+        "Account Takeover": 1.25, "Payment Fraud": 1.40, "Promo Abuse": 1.20,
+        "Chargeback Fraud": 1.25, "Fake Engagement": 0.65, "Money Laundering": 0.55,
     },
     "Ads": {
-        "Account Takeover": 0.75,
-        "Payment Fraud": 0.80,
-        "Promo Abuse": 0.65,
-        "Chargeback Fraud": 0.50,
-        "Fake Engagement": 1.75,
-        "Money Laundering": 0.65,
+        "Account Takeover": 0.75, "Payment Fraud": 0.80, "Promo Abuse": 0.65,
+        "Chargeback Fraud": 0.50, "Fake Engagement": 1.75, "Money Laundering": 0.65,
     },
     "Creator Payout": {
-        "Account Takeover": 1.10,
-        "Payment Fraud": 0.70,
-        "Promo Abuse": 0.60,
-        "Chargeback Fraud": 0.45,
-        "Fake Engagement": 1.30,
-        "Money Laundering": 2.25,
+        "Account Takeover": 1.10, "Payment Fraud": 0.70, "Promo Abuse": 0.60,
+        "Chargeback Fraud": 0.45, "Fake Engagement": 1.30, "Money Laundering": 2.25,
     },
     "Gift/Coin": {
-        "Account Takeover": 1.35,
-        "Payment Fraud": 1.15,
-        "Promo Abuse": 1.50,
-        "Chargeback Fraud": 0.95,
-        "Fake Engagement": 0.85,
-        "Money Laundering": 1.25,
+        "Account Takeover": 1.35, "Payment Fraud": 1.15, "Promo Abuse": 1.50,
+        "Chargeback Fraud": 0.95, "Fake Engagement": 0.85, "Money Laundering": 1.25,
     },
     "Marketplace": {
-        "Account Takeover": 1.00,
-        "Payment Fraud": 1.35,
-        "Promo Abuse": 0.95,
-        "Chargeback Fraud": 1.55,
-        "Fake Engagement": 0.55,
-        "Money Laundering": 1.15,
+        "Account Takeover": 1.00, "Payment Fraud": 1.35, "Promo Abuse": 0.95,
+        "Chargeback Fraud": 1.55, "Fake Engagement": 0.55, "Money Laundering": 1.15,
     },
 }
 
